@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>HyperSensory Overload</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #000; font-family: 'Courier New', Courier, monospace; }
+        canvas { display: block; width: 100vw; height: 100vh; }
+        #ui {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        #score-board {
+            color: #0ff;
+            text-shadow: 0 0 10px #0ff;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        #speed-indicator {
+            color: #f0f;
+            text-shadow: 0 0 10px #f0f;
+            font-size: 18px;
+            text-align: right;
+        }
+        #overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: red;
+            opacity: 0;
+            transition: opacity 0.1s;
+            pointer-events: none;
+            mix-blend-mode: overlay;
+        }
+        #start-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            pointer-events: auto;
+            z-index: 100;
+        }
+        h1 { color: #fff; text-transform: uppercase; letter-spacing: 5px; text-align: center; animation: glitch 0.5s infinite; }
+        button {
+            background: #0ff;
+            border: none;
+            padding: 15px 40px;
+            font-size: 20px;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            text-transform: uppercase;
+            box-shadow: 0 0 20px #0ff;
+            margin-top: 20px;
+        }
+        @keyframes glitch {
+            0% { transform: translate(0); text-shadow: 2px 2px #f0f; }
+            20% { transform: translate(-2px, 2px); text-shadow: -2px -2px #0ff; }
+            40% { transform: translate(2px, -2px); text-shadow: 2px -2px #f0f; }
+            60% { transform: translate(-2px, -2px); text-shadow: -2px 2px #0ff; }
+            80% { transform: translate(2px, 2px); text-shadow: 2px 2px #f0f; }
+            100% { transform: translate(0); text-shadow: -2px -2px #0ff; }
+        }
+        #controls-zone {
+            position: absolute;
+            bottom: 50px;
+            right: 50px;
+            width: 100px;
+            height: 100px;
+            /* Visual marker for nipplejs zone if needed, but usually invisible */
+        }
+    </style>
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://esm.sh/three@0.160.0",
+            "three/addons/": "https://esm.sh/three@0.160.0/examples/jsm/",
+            "nipplejs": "https://esm.sh/nipplejs@0.10.1"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div id="ui">
+        <div id="score-board">SCORE: <span id="score">0</span></div>
+        <div id="speed-indicator">HYPERSPEED: <span id="speed">0</span>%</div>
+    </div>
+    <div id="overlay"></div>
+    <div id="start-screen">
+        <h1>Hyper Sensory<br>Overload</h1>
+        <button id="start-btn">INITIALIZE</button>
+    </div>
+    <div id="game-container"></div>
+    
+    <script type="module" src="./src/main.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
