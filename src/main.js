@@ -52,10 +52,15 @@ class Game {
         this.keys = { w: false, a: false, s: false, d: false, ArrowUp: false, ArrowLeft: false, ArrowDown: false, ArrowRight: false };
         this.joystickVector = { x: 0, y: 0 };
 
-        this.init();
+        if (document.readyState === 'complete') {
+            this.init();
+        } else {
+            window.addEventListener('load', () => this.init());
+        }
     }
 
     init() {
+        this.ui.controls = document.getElementById('controls-zone');
         this.setupInputs();
         this.setupEvents();
         
@@ -154,7 +159,13 @@ class Game {
         const limit = this.tubeRadius - 1.0; // Stay away from walls
         if (dist > limit) {
             this.playerPos.multiplyScalar(limit / dist);
-            this.playerVelocity.reflect(this.playerPos.clone().normalize().negate());
+            
+            // Manual reflection (Vector2 does not support reflect)
+            const normal = this.playerPos.clone().normalize().negate();
+            const v = this.playerVelocity;
+            const dot = v.dot(normal);
+            v.sub(normal.multiplyScalar(2 * dot));
+            
             this.playerVelocity.multiplyScalar(0.5); // Bounce energy loss
         }
     }
