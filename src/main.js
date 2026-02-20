@@ -219,8 +219,8 @@ class Game {
             this.audio.updateEnginePitch(this.speed);
 
             // Score
-            this.score += Math.floor(currentMoveSpeed * dt);
-            this.ui.score.innerText = this.score;
+            this.score += currentMoveSpeed * dt;
+            this.ui.score.innerText = Math.floor(this.score);
             this.ui.speed.innerText = Math.floor(this.speed * 100);
         }
 

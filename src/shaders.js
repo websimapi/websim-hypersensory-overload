@@ -10,11 +10,12 @@ export const tunnelVertexShader = `
         vUv = uv;
         vPos = position;
         
-        // Add some vertex wobbling based on speed
+        // Add some vertex wobbling based on speed - INTENSIFIED
         vec3 pos = position;
-        float wobble = sin(pos.z * 0.1 + time * 5.0) * (speed * 0.1);
-        pos.x += wobble;
-        pos.y += wobble;
+        float wobbleX = sin(pos.z * 0.2 + time * 10.0) * speed * 2.0;
+        float wobbleY = cos(pos.z * 0.3 + time * 8.0) * speed * 2.0;
+        pos.x += wobbleX;
+        pos.y += wobbleY;
         
         vec4 mvPosition = modelViewMatrix * vec4(pos, 1.0);
         vDist = -mvPosition.z;
@@ -43,8 +44,8 @@ export const tunnelFragmentShader = `
         // Color pulsing
         vec3 pulse = mix(colorA, colorB, sin(time * 5.0 + vDist * 0.1) * 0.5 + 0.5);
         
-        // Chromatic aberration effect simulated by shifting channels slightly
-        float shift = speed * 0.01;
+        // Chromatic aberration effect simulated by shifting channels slightly - INTENSIFIED
+        float shift = speed * 0.05 + sin(time * 20.0) * 0.005;
         float r = texture2D(map, uv + vec2(shift, 0.0)).r;
         float g = texture2D(map, uv).g;
         float b = texture2D(map, uv - vec2(shift, 0.0)).b;
